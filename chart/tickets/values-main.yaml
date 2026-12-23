@@ -1,0 +1,5 @@
+# The main venue: three copies that share one database. Port 8080 of the Codespace.
+replicaCount: 3
+store: postgres
+image:
+  tag: "1"                # the version that runs in the main venue

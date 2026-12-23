@@ -1,0 +1,19 @@
+# The box office in Argo CD: where it comes from, and where it runs. Write a value in place of each <...>.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: tickets
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: <1: your repository's address>
+    targetRevision: <2: the branch>
+    path: <3: the chart's folder>
+    helm:
+      valueFiles:
+        - <4: the main venue's values file>
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  # decision 1.1: how does Argo CD sync? With no syncPolicy, only by hand.

@@ -1,0 +1,8 @@
+# One node. Port 30080 of the cluster (the NodePort of the Service tickets) is port 8080 of the Codespace.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
